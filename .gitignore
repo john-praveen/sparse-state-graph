@@ -1,0 +1,13 @@
+build/
+build-*/
+.venv/
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+*.ssg
+*.graph
+*.vocab
+
+# the dataset is downloaded by benchmarks/get_data.py
+data/

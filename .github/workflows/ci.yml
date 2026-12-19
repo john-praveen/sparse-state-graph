@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux, GCC, Release
+            os: ubuntu-latest
+            build_type: Release
+            sanitize: "OFF"
+            benchmarks: "ON"
+          - name: Linux, GCC, Debug + AddressSanitizer + UBSan
+            os: ubuntu-latest
+            build_type: Debug
+            sanitize: "ON"
+            benchmarks: "OFF"
+          - name: macOS, Clang, Release
+            os: macos-latest
+            build_type: Release
+            sanitize: "OFF"
+            benchmarks: "ON"
+          - name: Windows, MSVC, Release
+            os: windows-latest
+            build_type: Release
+            sanitize: "OFF"
+            benchmarks: "ON"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+          -DSSG_SANITIZE=${{ matrix.sanitize }}
+          -DSSG_BUILD_BENCHMARKS=${{ matrix.benchmarks }}
+
+      - name: Build
+        run: cmake --build build --config ${{ matrix.build_type }} --parallel
+
+      - name: Test
+        run: ctest --test-dir build --build-config ${{ matrix.build_type }} --output-on-failure

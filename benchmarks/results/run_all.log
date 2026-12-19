@@ -1,0 +1,37 @@
+[char] tuned on validation: engine order 4 discount 0.9, naive order 3
+  hashmap: 4322117 tokens/s, perplexity 5.4266
+  hybrid: 3123890 tokens/s, perplexity 5.4266
+  compact: 397786495 tokens/s, perplexity 5.4266
+  compact_no_index: 409185179 tokens/s, perplexity 5.4266
+  naive_best: 26094260 tokens/s, perplexity 7.0716
+  naive_same_order: 6919924 tokens/s, perplexity 8.8526
+[word] tuned on validation: engine order 2 discount 0.9, naive order 1
+  hashmap: 3992813 tokens/s, perplexity 181.6332
+  hybrid: 2203954 tokens/s, perplexity 181.6332
+  compact: 72852495 tokens/s, perplexity 181.6332
+  compact_no_index: 72523804 tokens/s, perplexity 181.6332
+  naive_best: 14055866 tokens/s, perplexity 1173.7523
+  naive_same_order: 5001451 tokens/s, perplexity 5146.5995
+wrote d:\sparse-state-graph\benchmarks\results\cpp_results.json
+
+### char-level
+
+| variant | order | train tok/s | query p50 (us) | query p99 (us) | RSS bytes/edge | formula bytes/edge | edges | perplexity |
+|---|---|---|---|---|---|---|---|---|
+| hashmap | 4 | 4,322,117 | 3.2 | 9.8 | 33.7 | 26.6 | 194,505 | 5.427 |
+| hybrid | 4 | 3,123,890 | 5.1 | 15.4 | 20.1 | 18.6 | 210,106 | 5.427 |
+| compact | 4 | 397,786,495 | 3.4 | 9.4 | 10.8 | 13.7 | 194,505 | 5.427 |
+| compact_no_index | 4 | 409,185,179 | 4.7 | 12.4 | 10.7 | 13.7 | 194,505 | 5.427 |
+| naive_best | 3 | 26,094,260 | 0.6 | 2.2 | 125.0 | 0.0 | 48,542 | 7.072 |
+| naive_same_order | 4 | 6,919,924 | 0.9 | 4.4 | 178.5 | 0.0 | 133,297 | 8.853 |
+
+### word-level
+
+| variant | order | train tok/s | query p50 (us) | query p99 (us) | RSS bytes/edge | formula bytes/edge | edges | perplexity |
+|---|---|---|---|---|---|---|---|---|
+| hashmap | 2 | 3,992,813 | 9.1 | 118.1 | 41.9 | 30.8 | 281,483 | 181.633 |
+| hybrid | 2 | 2,203,954 | 12.5 | 145.6 | 25.0 | 21.2 | 295,356 | 181.633 |
+| compact | 2 | 72,852,495 | 8.3 | 124.8 | 12.1 | 15.0 | 281,483 | 181.633 |
+| compact_no_index | 2 | 72,523,804 | 10.1 | 130.0 | 12.1 | 15.0 | 281,483 | 181.633 |
+| naive_best | 1 | 14,055,866 | 24.0 | 286.4 | 107.5 | 0.0 | 92,703 | 1173.752 |
+| naive_same_order | 2 | 5,001,451 | 0.8 | 58.4 | 218.1 | 0.0 | 175,066 | 5146.600 |

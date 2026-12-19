@@ -1,0 +1,29 @@
+2026-12-20T04:47:15+05:30
+Running D:\sparse-state-graph\build-release\ssg_micro_bench.exe
+Run on (16 X 2688 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x8)
+  L1 Instruction 32 KiB (x8)
+  L2 Unified 1280 KiB (x8)
+  L3 Unified 24576 KiB (x1)
+----------------------------------------------------------------------------------
+Benchmark                        Time             CPU   Iterations UserCounters...
+----------------------------------------------------------------------------------
+BM_Learn<Graph>/3              142 ms          143 ms            6 items_per_second=6.98182M/s
+BM_Learn<Graph>/5              404 ms          398 ms            2 items_per_second=2.5098M/s
+BM_Learn<Graph>/8             1320 ms         1312 ms            1 items_per_second=761.905k/s
+BM_Learn<HybridGraph>/5        754 ms          734 ms            1 items_per_second=1.3617M/s
+BM_BuildCompactSnapshot       27.4 ms         25.2 ms           26 items_per_second=18.1582M/s
+BM_Probability/0               280 ns          273 ns      2635294 hashmap
+BM_Probability/1               206 ns          204 ns      3446154 compact
+BM_Probability/2               549 ns          558 ns      1120000 compact_no_index
+BM_Probability/3               409 ns          399 ns      1723077 hybrid
+BM_TopK5/0                    4387 ns         4450 ns       154483 hashmap
+BM_TopK5/1                    3965 ns         3924 ns       179200 compact
+BM_TopK5/2                    6357 ns         6417 ns       112000 compact_no_index
+BM_TopK5/3                    6586 ns         6627 ns        89600 hybrid
+BM_Part_MakeKey               4.62 ns         4.65 ns    154482759
+BM_Part_FindState/0           49.1 ns         48.8 ns     11200000 hashmap
+BM_Part_FindState/1           42.1 ns         42.6 ns     17230769 compact
+BM_Part_FindState/2            119 ns          117 ns      6400000 compact_no_index
+BM_Part_FindState/3           71.6 ns         67.0 ns     11200000 hybrid

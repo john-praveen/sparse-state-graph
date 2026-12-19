@@ -1,0 +1,12 @@
+vocab 66, params 826,624, threads 10
+step 200 loss 2.222 elapsed 19s
+step 400 loss 1.861 elapsed 40s
+step 600 loss 1.656 elapsed 60s
+step 800 loss 1.537 elapsed 110s
+step 1000 loss 1.452 elapsed 166s
+step 1200 loss 1.426 elapsed 221s
+step 1400 loss 1.331 elapsed 269s
+step 1600 loss 1.324 elapsed 324s
+step 1800 loss 1.328 elapsed 375s
+step 2000 loss 1.328 elapsed 430s
+finished
