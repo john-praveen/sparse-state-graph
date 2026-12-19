@@ -129,11 +129,3 @@ a small table over the top bits of the key, makes the state search shorter:
 - The Transformer is scored with at least 64 characters of context (the engine sees at most 4) and on one token fewer.
 - AddressSanitizer has not been run on this code, and the CI workflow (`.github/workflows/ci.yml`) has not run yet.
   The tests pass with MSVC and under UBSan (Clang); GCC has not been tried.
-
-## Next
-
-1. Kneser-Ney smoothing so higher orders help.
-2. Memory-mapped snapshot loading, with a checksum and byte-order field in the header.
-3. Input validation, and a fingerprint in each state to detect hash collisions.
-4. Background compaction; a larger corpus to test the hybrid layout.
-5. A tuned, multi-seed Transformer baseline with equal thread count.
